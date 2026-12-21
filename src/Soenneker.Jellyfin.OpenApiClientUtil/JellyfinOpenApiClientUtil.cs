@@ -28,8 +28,8 @@ public sealed class JellyfinOpenApiClientUtil : IJellyfinOpenApiClientUtil
 
             var apiKey = config.GetStringStrict("Jellyfin:ApiKey");
             string authHeaderName = config["Jellyfin:AuthHeaderName"] ?? "Authorization";
-            string authHeaderValueTemplate = config["Jellyfin:AuthHeaderValueTemplate"] ?? "MediaBrowser Token={token}";
-            string authHeaderValue = authHeaderValueTemplate.Replace("{token}", apiKey, StringComparison.Ordinal);
+            string? template = config["Jellyfin:AuthHeaderValueTemplate"];
+            string authHeaderValue = template is null ? "MediaBrowser Token=" + apiKey : template.Replace("{token}", apiKey, StringComparison.Ordinal);
 
             var requestAdapter = new HttpClientRequestAdapter(new GenericAuthenticationProvider(headerName: authHeaderName, headerValue: authHeaderValue),
                 httpClient: httpClient) { BaseUrl = httpClient.BaseAddress!.AbsoluteUri };
