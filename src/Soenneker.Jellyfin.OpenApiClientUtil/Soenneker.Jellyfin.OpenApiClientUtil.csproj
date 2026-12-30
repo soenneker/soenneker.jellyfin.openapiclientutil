@@ -47,7 +47,7 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.Kiota.GenericAuthenticationProvider" Version="11.0.72" />
-        <PackageReference Include="Soenneker.Jellyfin.HttpClients" Version="11.0.127" />
+        <PackageReference Include="Soenneker.Jellyfin.HttpClients" Version="11.0.128" />
         <PackageReference Include="Soenneker.Jellyfin.OpenApiClient" Version="11.0.42" />
     </ItemGroup>
 </Project>
